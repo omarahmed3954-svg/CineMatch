@@ -3,10 +3,12 @@ from sklearn.preprocessing import MultiLabelBinarizer
 from sklearn.metrics.pairwise import cosine_similarity
 import numpy as np
 from sklearn.model_selection import train_test_split
+from pathlib import Path
 
-MOVIES_PATH = "D:/Python_projects/Movie_recommendation_system/CineMatch/data/movies.dat"
-RATINGS_PATH = "D:/Python_projects/Movie_recommendation_system/CineMatch/data/ratings.dat"
-USERS_PATH = "D:/Python_projects/Movie_recommendation_system/CineMatch/data/users.dat"
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+MOVIES_PATH = PROJECT_ROOT / "data" / "movies.dat"
+RATINGS_PATH = PROJECT_ROOT / "data" / "ratings.dat"
+USERS_PATH = PROJECT_ROOT / "data" / "users.dat"
 
 movies = pd.read_csv(MOVIES_PATH, sep="::",
                      engine="python", encoding='latin-1',

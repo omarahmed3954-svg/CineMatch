@@ -3,12 +3,14 @@ import uvicorn
 import pandas as pd
 from models.recommender import recommend_hybrid, recommend_by_content, recommend_by_movie_name, search_movies
 from models.AI_translator import get_ai_recommendations
+from pathlib import Path
 
 app = FastAPI()
 
-MOVIES_PATH = "D:/Python_projects/Movie_recommendation_system/CineMatch/data/movies.dat"
-RATINGS_PATH = "D:/Python_projects/Movie_recommendation_system/CineMatch/data/ratings.dat"
-USERS_PATH = "D:/Python_projects/Movie_recommendation_system/CineMatch/data/users.dat"
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+MOVIES_PATH = PROJECT_ROOT / "data" / "movies.dat"
+RATINGS_PATH = PROJECT_ROOT / "data" / "ratings.dat"
+USERS_PATH = PROJECT_ROOT / "data" / "users.dat"
 
 movies = pd.read_csv(MOVIES_PATH,
                      sep= "::",
